@@ -1,6 +1,10 @@
 package singleton;
 
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
 
 public class WebDriverManager {
 	
@@ -14,13 +18,23 @@ public class WebDriverManager {
 	private void initDriver(String browser) {
 		switch (browser) {
 		case "chrome":
-			tlDriver.set(io.github.bonigarcia.wdm.WebDriverManager.chromedriver().create());
+			io.github.bonigarcia.wdm.WebDriverManager.chromedriver().setup();
+			ChromeOptions options = new ChromeOptions();
+			options.addArguments("--headless");
+			options.addArguments("--no-sandbox");
+			options.addArguments("--disable-dev-shm-usage");
+			tlDriver.set(new ChromeDriver(options));
 			break;
 		case "firefox":
 			tlDriver.set(io.github.bonigarcia.wdm.WebDriverManager.firefoxdriver().create());
 			break;
 		case "edge":
-			tlDriver.set(io.github.bonigarcia.wdm.WebDriverManager.edgedriver().create());
+			io.github.bonigarcia.wdm.WebDriverManager.edgedriver().setup();
+			EdgeOptions edgeOptions = new EdgeOptions();
+			edgeOptions.addArguments("--headless");
+			edgeOptions.addArguments("--no-sandbox");
+			edgeOptions.addArguments("--disable-dev-shm-usage");
+			tlDriver.set(new EdgeDriver(edgeOptions));
 			break;
 
 		default:
