@@ -35,6 +35,7 @@ public class WebDriverManager {
 			edgeOptions.addArguments("--no-sandbox");
 			edgeOptions.addArguments("--disable-dev-shm-usage");
 			tlDriver.set(new EdgeDriver(edgeOptions));
+			
 			break;
 
 		default:
